@@ -1,3 +1,0 @@
-module.exports=[(()=>{"use strict";return[66188,a=>{let b=a.i(27057).default;a.s(["default",0,b])},16222,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/src/notfound/NotFound.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/notfound/NotFound.tsx","default");a.s(["default",0,b])},27057,a=>{var b=a.i(16222);a.n(b)}]})(),2894,function(a){a.n(a.i(66188))}];
-
-//# sourceMappingURL=_07338esi21k7z._.js.map

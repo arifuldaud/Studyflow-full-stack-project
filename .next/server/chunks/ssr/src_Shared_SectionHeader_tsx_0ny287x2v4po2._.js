@@ -1,3 +1,0 @@
-module.exports=[53000,a=>{"use strict";var b=a.i(90944);a.s(["f",0,({title:a,subTitle:c})=>(0,b.jsxs)("div",{className:"mx-auto max-w-3xl text-center",children:[(0,b.jsx)("h2",{className:"text-3xl font-bold leading-tight text-gray-900 md:text-4xl",children:a}),c&&(0,b.jsx)("p",{className:"mt-4 text-lg leading-8 text-gray-600 md:text-xl",children:c})]})])}];
-
-//# sourceMappingURL=src_Shared_SectionHeader_tsx_0ny287x2v4po2._.js.map

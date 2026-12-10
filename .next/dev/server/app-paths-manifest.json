@@ -1,8 +1,0 @@
-{
-  "/(workspace)/today/page": "app/(workspace)/today/page.js",
-  "/api/auth/firebase/route": "app/api/auth/firebase/route.js",
-  "/api/auth/login/route": "app/api/auth/login/route.js",
-  "/api/settings/route": "app/api/settings/route.js",
-  "/page": "app/page.js",
-  "/sign-in/page": "app/sign-in/page.js"
-}

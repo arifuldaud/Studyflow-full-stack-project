@@ -12,6 +12,7 @@ export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
   email: text("email").notNull().unique(),
   displayName: text("display_name"),
+  avatarData: text("avatar_data"),
   passwordHash: text("password_hash"),
   firebaseUid: text("firebase_uid").unique(),
   theme: text("theme").default("light").notNull(),

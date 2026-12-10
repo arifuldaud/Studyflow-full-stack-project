@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { LuArrowRight, LuLockKeyhole, LuMail, LuNotebookPen } from "react-icons/lu";
-import { useState } from "react";
+import { LuArrowRight, LuLockKeyhole, LuMail, LuNotebookPen, LuUserRound } from "react-icons/lu";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import GoogleSignInButton from "@/src/Components/GoogleSignInButton";
 
@@ -11,17 +11,19 @@ const Signup = () => {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const handleSubmit = async (event) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError("");
         setLoading(true);
-        const email = event.target.email.value;
-        const password = event.target.password.value;
+        const formData = new FormData(event.currentTarget);
+        const username = String(formData.get("username") ?? "").trim();
+        const email = String(formData.get("email") ?? "").trim();
+        const password = String(formData.get("password") ?? "");
 
         try {
             const response = await fetch("/api/auth/register", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, password }),
+                body: JSON.stringify({ username, email, password }),
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Account creation failed");
@@ -52,6 +54,25 @@ const Signup = () => {
                 </div>
 
                 <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+                    <label className="block">
+                        <span className="mb-2 block text-sm font-semibold text-[#071E2B]">
+                            Username
+                        </span>
+                        <span className="relative block">
+                            <LuUserRound className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#94A3B8]" aria-hidden="true" />
+                            <input
+                                type="text"
+                                name="username"
+                                placeholder="Choose a username"
+                                autoComplete="username"
+                                minLength={2}
+                                maxLength={30}
+                                required
+                                className="w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] py-3 pl-11 pr-4 text-[#071E2B] outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-[#DBEAFE]"
+                            />
+                        </span>
+                    </label>
+
                     <label className="block">
                         <span className="mb-2 block text-sm font-semibold text-[#071E2B]">
                             Email address

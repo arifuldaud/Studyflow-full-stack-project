@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/Shared/SectionHeader.tsx"],"sourcesContent":["\"use client\";\r\n\r\n\r\n\r\nconst SectionHeader = ({title,subTitle}: {title: string; subTitle?: string}) => {\r\n    return (\r\n      <div className=\"mx-auto max-w-3xl text-center\">\r\n        <h2 className=\"text-3xl font-bold leading-tight text-gray-900 md:text-4xl\">\r\n          {title}\r\n        </h2>\r\n\r\n        {subTitle && <p className=\"mt-4 text-lg leading-8 text-gray-600 md:text-xl\">{subTitle}</p>}\r\n      </div>\r\n    );\r\n};\r\n\r\nexport default SectionHeader;\r\n"],"names":["SectionHeader","title","subTitle","className"],"mappings":"4BAIsB,CAAC,OAACC,CAAK,UAACC,CAAQ,CAAqC,GAErE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAU,0CACb,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,sEACXF,IAGFC,GAAY,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEC,UAAU,2DAAmDD"}},
-    {"offset": {"line": 0, "column": 357}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

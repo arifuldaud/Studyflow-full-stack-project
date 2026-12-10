@@ -13,9 +13,9 @@ export async function POST(request: Request) {
     if (!process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
       return NextResponse.json({ message: "Server authentication is not configured." }, { status: 500 });
     }
-    const parsed = inputSchema.safeParse(await request.json());
+    const parsed = inputSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ message: "Enter a valid email and password." }, { status: 400 });
-    const [user] = await getDb().select().from(users).where(eq(users.email, parsed.data.email.trim().toLowerCase())).limit(1);
+    const [user] = await getDb().select({ id: users.id, email: users.email, passwordHash: users.passwordHash }).from(users).where(eq(users.email, parsed.data.email.trim().toLowerCase())).limit(1);
     if (!user?.passwordHash || !(await compare(parsed.data.password, user.passwordHash))) {
       return NextResponse.json({ message: "Email or password is incorrect." }, { status: 401 });
     }

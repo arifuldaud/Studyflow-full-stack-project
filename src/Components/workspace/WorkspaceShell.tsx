@@ -23,8 +23,13 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [profile, setProfile] = useState<{ displayName: string | null; email: string } | null>(null);
+  const [avatar, setAvatar] = useState<string | null>(null);
   useEffect(() => {
     api<{ user: { displayName: string | null; email: string } }>("/api/settings").then(({ user }) => setProfile(user)).catch(() => {});
+    api<{ image: string | null }>("/api/profile/avatar").then(({ image }) => setAvatar(image)).catch(() => {});
+    const updateAvatar = (event: Event) => setAvatar((event as CustomEvent<string | null>).detail);
+    window.addEventListener("studyflow:avatar", updateAvatar);
+    return () => window.removeEventListener("studyflow:avatar", updateAvatar);
   }, []);
 
   async function signOut() {
@@ -47,7 +52,7 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
       </nav>
       <div className="mt-auto border-t border-[#E5E7E2] p-4">
         <div className="mb-3 flex items-center gap-3 px-1">
-          <div className="grid h-10 w-10 place-items-center rounded-full bg-[#DDEDE7] font-bold text-[#087F68]">{(profile?.displayName || profile?.email || "S").slice(0, 1).toUpperCase()}</div>
+          <div aria-label={profile?.displayName || "Account profile"} className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[#DDEDE7] font-bold text-[#087F68]" style={avatar ? { backgroundImage: `url(${avatar})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>{!avatar && (profile?.displayName || profile?.email || "S").slice(0, 1).toUpperCase()}</div>
           <div className="min-w-0"><div className="truncate text-sm font-semibold text-[#202B27]">{profile?.displayName || "Student"}</div><div className="truncate text-xs text-[#858B87]">{profile?.email || "Your study space"}</div></div>
         </div>
         <button type="button" onClick={signOut} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-[#69756F] transition hover:bg-[#F5F6F1] hover:text-[#B42318]"><LogOut size={17} />Sign out</button>
@@ -56,10 +61,10 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
   );
 
   return <div className="workspace-bg min-h-screen bg-[#F5F6F1] text-[#202B27]">
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col border-r border-[#E5E7E2] bg-white lg:flex">{navContent}</aside>
-    {open && <div className="fixed inset-0 z-40 lg:hidden"><button aria-label="Close navigation" className="absolute inset-0 bg-[#10231D]/35" onClick={() => setOpen(false)} /><aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col bg-white shadow-xl">{navContent}</aside></div>}
-    <div className="min-h-screen lg:pl-[260px]">
-      <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#E5E7E2] bg-[#F5F6F1]/95 px-4 backdrop-blur sm:px-7">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-65 flex-col border-r border-[#E5E7E2] bg-white lg:flex">{navContent}</aside>
+    {open && <div className="fixed inset-0 z-40 lg:hidden"><button aria-label="Close navigation" className="absolute inset-0 bg-[#10231D]/35" onClick={() => setOpen(false)} /><aside className="absolute inset-y-0 left-0 flex w-70 flex-col bg-white shadow-xl">{navContent}</aside></div>}
+    <div className="min-h-screen lg:pl-65">
+      <header className="sticky top-0 z-20 flex h-18 items-center justify-between border-b border-[#E5E7E2] bg-[#F5F6F1]/95 px-4 backdrop-blur sm:px-7">
         <div className="flex items-center gap-3"><button type="button" className="grid h-10 w-10 place-items-center rounded-lg border border-[#E5E7E2] bg-white lg:hidden" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu size={19} /></button><span className="font-semibold text-[#10231D]">{navigation.find((item) => item.href === path)?.label || "StudyFlow"}</span></div>
         <div className="flex items-center gap-3 text-sm text-[#758079]"><span className="hidden sm:inline">Hi, {profile?.displayName || "student"}</span><button onClick={signOut} type="button" aria-label="Sign out" className="grid h-10 w-10 place-items-center rounded-lg transition hover:bg-white"><LogOut size={19} /></button></div>
       </header>
