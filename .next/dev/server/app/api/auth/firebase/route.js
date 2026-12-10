@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/firebase/route.js")
+R.c("server/chunks/node_modules_next_14dsn8x8lr693._.js")
+R.c("server/chunks/node_modules_drizzle-orm_1reh2fyh009rk._.js")
+R.c("server/chunks/node_modules_zod_v4_classic_0egct0v_o6lvl._.js")
+R.c("server/chunks/node_modules_zod_v4_core_1sexnat996zri._.js")
+R.c("server/chunks/node_modules_zod_v4_locales_00zm1119lhs4x._.js")
+R.c("server/chunks/node_modules_@neondatabase_serverless_index_mjs_0dg74eylce621._.js")
+R.c("server/chunks/node_modules_1a4h36urtolsq._.js")
+R.c("server/chunks/[root-of-the-server]__03f3kbhszm7gj._.js")
+R.c("server/chunks/_next-internal_server_app_api_auth_firebase_route_actions_mjs_0tqr10n-flg4b._.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/auth/firebase/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/app/api/auth/firebase/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

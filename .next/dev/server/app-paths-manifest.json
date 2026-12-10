@@ -1,0 +1,11 @@
+{
+  "/api/auth/firebase/route": "app/api/auth/firebase/route.js",
+  "/api/auth/register/route": "app/api/auth/register/route.js",
+  "/features/page": "app/features/page.js",
+  "/how-it-works/page": "app/how-it-works/page.js",
+  "/page": "app/page.js",
+  "/pricing/page": "app/pricing/page.js",
+  "/sign-in/page": "app/sign-in/page.js",
+  "/sign-up/page": "app/sign-up/page.js",
+  "/study-tips/page": "app/study-tips/page.js"
+}

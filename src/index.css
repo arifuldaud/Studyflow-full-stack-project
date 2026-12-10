@@ -2,8 +2,6 @@
 
 @import "tailwindcss";
 
-@plugin "daisyui";
-
 body {
   background-color: #f8f9f5;
 
