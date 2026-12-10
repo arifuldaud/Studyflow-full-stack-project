@@ -10,7 +10,7 @@ const Banner = () => {
       </span>
 
       <h2 className="mx-auto mt-6 max-w-175 text-4xl font-semibold leading-tight text-gray-900 md:text-5xl">
-        Turn big goals into daily tasks you'll actually finish
+        Turn big goals into daily tasks you&apos;ll actually finish
       </h2>
 
       <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-gray-600 md:text-lg">
@@ -31,7 +31,7 @@ const Banner = () => {
         <div className="p-5">
           {/* Header */}
           <h2 className="flex items-center justify-between text-lg font-medium">
-            <span className="text-[#64748B]">Today's progress</span>
+            <span className="text-[#64748B]">Today&apos;s progress</span>
 
             <span className="text-2xl font-bold">72%</span>
           </h2>

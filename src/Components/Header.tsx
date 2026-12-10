@@ -6,7 +6,13 @@ import Link from "next/link";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("studyflow-theme") === "dark");
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    // Restore the saved browser preference after hydration; localStorage is unavailable during SSR.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDarkMode(localStorage.getItem("studyflow-theme") === "dark");
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);

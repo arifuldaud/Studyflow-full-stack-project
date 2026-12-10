@@ -23,6 +23,7 @@ export async function POST(request: Request) {
 
   let firebaseUid: string;
   let email: string;
+  let displayName: string | null = null;
   try {
     const { payload } = await jwtVerify(parsed.data.idToken, firebaseKeys, {
       issuer: `https://securetoken.google.com/${projectId}`,
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
     }
     firebaseUid = payload.sub;
     email = payload.email.trim().toLowerCase();
+    displayName = typeof payload.name === "string" ? payload.name.trim().slice(0, 80) : null;
   } catch {
     return NextResponse.json({ message: "Google sign-in token is invalid or expired." }, { status: 401 });
   }
@@ -45,8 +47,10 @@ export async function POST(request: Request) {
       if (emailMatch) {
         return NextResponse.json({ message: "An account with this email already exists. Sign in with your password first." }, { status: 409 });
       }
-      [user] = await db.insert(users).values({ email, firebaseUid, passwordHash: null })
-        .returning({ id: users.id, email: users.email, passwordHash: users.passwordHash, firebaseUid: users.firebaseUid, createdAt: users.createdAt });
+      [user] = await db.insert(users).values({ email, firebaseUid, passwordHash: null, displayName })
+        .returning();
+    } else if (!user.displayName && displayName) {
+      [user] = await db.update(users).set({ displayName }).where(eq(users.id, user.id)).returning();
     }
     await createSession(user.id);
     return NextResponse.json({ user: { id: user.id, email: user.email } });

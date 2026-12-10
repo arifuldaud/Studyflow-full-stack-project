@@ -48,7 +48,7 @@ const Review = () => {
 
             {/* Review */}
             <p className="mb-6 text-[17px] leading-[1.4] text-[#111111]">
-              "{review.description}"
+              &quot;{review.description}&quot;
             </p>
 
             {/* User */}

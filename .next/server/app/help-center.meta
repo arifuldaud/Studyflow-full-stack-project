@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/help-center/layout,_N_T_/help-center/page,_N_T_/help-center"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/help-center/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/e9525b170e9f44ac0da9455e468329763bff31ed4562cf9d5ac6b26cdd5b0e06/$/help-center",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/help-center/page"
+    },
+    "isFallback": false
+  }
+}

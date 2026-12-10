@@ -1,0 +1,3 @@
+{
+  "/api/planner-events/[id]/route": "app/api/planner-events/[id]/route.js"
+}

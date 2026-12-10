@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Header from "@/src/Components/Header";
-import Footer from "@/src/Components/Footer";
+import AppChrome from "@/src/Components/AppChrome";
 import "@/src/index.css";
 
 export const metadata: Metadata = {
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-theme="light">
-      <body><Header />{children}<Footer /></body>
+      <body><AppChrome>{children}</AppChrome></body>
     </html>
   );
 }

@@ -25,7 +25,7 @@ const Login = () => {
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Sign in failed");
-            router.push("/");
+            router.push("/today");
         } catch (error) {
             setError(error instanceof Error ? error.message : "Sign in failed");
         } finally {
@@ -85,16 +85,6 @@ const Login = () => {
                             />
                         </span>
                     </label>
-
-                    <div className="flex items-center justify-between gap-4 text-sm">
-                        <label className="flex items-center gap-2 text-[#64748B]">
-                            <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" />
-                            Remember me
-                        </label>
-                        <button type="button" className="font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
-                            Forgot password?
-                        </button>
-                    </div>
 
                     <button
                         type="submit"

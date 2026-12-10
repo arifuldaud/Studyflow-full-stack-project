@@ -41,7 +41,7 @@ function GoogleSignInButton() {
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Google sign-in failed.");
-            router.push("/");
+            router.push("/today");
             router.refresh();
         } catch (cause) {
             setError(cause instanceof Error ? cause.message : "Google sign-in failed.");
@@ -159,7 +159,7 @@ const Login = ()=>{
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Sign in failed");
-            router.push("/");
+            router.push("/today");
         } catch (error) {
             setError(error instanceof Error ? error.message : "Sign in failed");
         } finally{
@@ -315,42 +315,6 @@ const Login = ()=>{
                             lineNumber: 72,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0)),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center justify-between gap-4 text-sm",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                    className: "flex items-center gap-2 text-[#64748B]",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                            type: "checkbox",
-                                            className: "h-4 w-4 accent-[#2563EB]"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/signin/Login.tsx",
-                                            lineNumber: 91,
-                                            columnNumber: 29
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        "Remember me"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/signin/Login.tsx",
-                                    lineNumber: 90,
-                                    columnNumber: 25
-                                }, ("TURBOPACK compile-time value", void 0)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                    type: "button",
-                                    className: "font-semibold text-[#2563EB] hover:text-[#1D4ED8]",
-                                    children: "Forgot password?"
-                                }, void 0, false, {
-                                    fileName: "[project]/src/signin/Login.tsx",
-                                    lineNumber: 94,
-                                    columnNumber: 25
-                                }, ("TURBOPACK compile-time value", void 0))
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 89,
-                            columnNumber: 21
-                        }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             type: "submit",
                             className: "flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3.5 font-semibold text-white transition-colors hover:bg-[#1D4ED8] cursor-pointer",
@@ -361,13 +325,13 @@ const Login = ()=>{
                                     "aria-hidden": "true"
                                 }, void 0, false, {
                                     fileName: "[project]/src/signin/Login.tsx",
-                                    lineNumber: 104,
+                                    lineNumber: 94,
                                     columnNumber: 25
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 99,
+                            lineNumber: 89,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
@@ -382,7 +346,7 @@ const Login = ()=>{
                     children: error
                 }, void 0, false, {
                     fileName: "[project]/src/signin/Login.tsx",
-                    lineNumber: 107,
+                    lineNumber: 97,
                     columnNumber: 27
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -392,32 +356,32 @@ const Login = ()=>{
                             className: "h-px flex-1 bg-[#E2E8F0]"
                         }, void 0, false, {
                             fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 110,
+                            lineNumber: 100,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             children: "Or continue with"
                         }, void 0, false, {
                             fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 111,
+                            lineNumber: 101,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             className: "h-px flex-1 bg-[#E2E8F0]"
                         }, void 0, false, {
                             fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 112,
+                            lineNumber: 102,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/signin/Login.tsx",
-                    lineNumber: 109,
+                    lineNumber: 99,
                     columnNumber: 17
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$Components$2f$GoogleSignInButton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                     fileName: "[project]/src/signin/Login.tsx",
-                    lineNumber: 115,
+                    lineNumber: 105,
                     columnNumber: 17
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -431,13 +395,13 @@ const Login = ()=>{
                             children: "Create an account"
                         }, void 0, false, {
                             fileName: "[project]/src/signin/Login.tsx",
-                            lineNumber: 119,
+                            lineNumber: 109,
                             columnNumber: 21
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/signin/Login.tsx",
-                    lineNumber: 117,
+                    lineNumber: 107,
                     columnNumber: 17
                 }, ("TURBOPACK compile-time value", void 0))
             ]

@@ -1,11 +1,8 @@
 {
+  "/(workspace)/today/page": "app/(workspace)/today/page.js",
   "/api/auth/firebase/route": "app/api/auth/firebase/route.js",
-  "/api/auth/register/route": "app/api/auth/register/route.js",
-  "/features/page": "app/features/page.js",
-  "/how-it-works/page": "app/how-it-works/page.js",
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/settings/route": "app/api/settings/route.js",
   "/page": "app/page.js",
-  "/pricing/page": "app/pricing/page.js",
-  "/sign-in/page": "app/sign-in/page.js",
-  "/sign-up/page": "app/sign-up/page.js",
-  "/study-tips/page": "app/study-tips/page.js"
+  "/sign-in/page": "app/sign-in/page.js"
 }

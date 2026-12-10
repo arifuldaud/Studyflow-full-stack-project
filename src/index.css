@@ -22,6 +22,49 @@ html.dark body {
   color: #e6eee9;
 }
 
+html.dark .workspace-bg {
+  background-color: #0b1511;
+  color: #e6eee9;
+  background-image:
+    linear-gradient(to right, #1b2821 1px, transparent 1px),
+    linear-gradient(to bottom, #1b2821 1px, transparent 1px);
+  background-size: 33px 33px;
+}
+
+.workspace-bg {
+  background-image:
+    linear-gradient(to right, #e4e7df 1px, transparent 1px),
+    linear-gradient(to bottom, #e4e7df 1px, transparent 1px);
+  background-size: 33px 33px;
+}
+
+html.dark .workspace-bg [class~="bg-white"] {
+  background-color: #111c17;
+}
+
+html.dark .workspace-bg [class~="bg-[#F5F6F1]"],
+html.dark .workspace-bg [class~="bg-[#FBFCFA]"],
+html.dark .workspace-bg [class~="bg-[#FAFCFA]"] {
+  background-color: #0b1511;
+}
+
+html.dark .workspace-bg [class~="text-[#10231D]"],
+html.dark .workspace-bg [class~="text-[#202B27]"],
+html.dark .workspace-bg [class~="text-[#53605A]"] {
+  color: #e6eee9;
+}
+
+html.dark .workspace-bg [class~="text-[#758079]"],
+html.dark .workspace-bg [class~="text-[#858B87]"],
+html.dark .workspace-bg [class~="text-[#69756F]"] {
+  color: #a8b7ae;
+}
+
+html.dark .workspace-bg [class~="border-[#E5E7E2]"],
+html.dark .workspace-bg [class~="border-[#D6DDD7]"] {
+  border-color: #34433b;
+}
+
 html.dark {
   color-scheme: dark;
 }

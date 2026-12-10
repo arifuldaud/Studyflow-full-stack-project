@@ -24,7 +24,7 @@ export default function GoogleSignInButton() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Google sign-in failed.");
-      router.push("/");
+      router.push("/today");
       router.refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Google sign-in failed.");

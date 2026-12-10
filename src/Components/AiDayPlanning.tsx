@@ -22,7 +22,7 @@ const AiDayPlanning = () => {
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-gray-300 md:text-lg">
-              One click on "Plan my day" turns your open tasks into a simple,
+              One click on &quot;Plan my day&quot; turns your open tasks into a simple,
               realistic schedule, so the hardest part, starting, is already
               done for you.
             </p>
@@ -31,7 +31,7 @@ const AiDayPlanning = () => {
           {/* Right Suggested Plan */}
           <div className="rounded-2xl border border-[#34433F] bg-[#1D302B] p-6 md:p-7">
             <h3 className="mb-6 text-sm font-semibold uppercase tracking-wide text-white">
-              Today's Suggested Plan
+              Today&apos;s Suggested Plan
             </h3>
 
             <ul className="space-y-4">

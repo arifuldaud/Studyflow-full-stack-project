@@ -25,7 +25,7 @@ const Signup = () => {
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || "Account creation failed");
-            router.push("/");
+            router.push("/today");
         } catch (error) {
             setError(error instanceof Error ? error.message : "Account creation failed");
         } finally {
